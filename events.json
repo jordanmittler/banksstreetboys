@@ -226,6 +226,29 @@
     "title": "Musical Shabbat Chanukah",
     "venue": "Congregation Orach Chaim",
     "visibility": "public",
-    "location": "New York City"
+    "location": "New York City",
+    "registration": "https://www.orachchaim.org/event/fry-fest---a-chanukah-dinner.html"
+  },
+  {
+    "start": "2027-01-08",
+    "end": "2027-01-08",
+    "title": "Kabbalat Shabbat & Private Friday Night Dinner",
+    "location": "New York City",
+    "visibility": "public"
+  },
+  {
+    "start": "2027-01-09",
+    "end": "2027-01-09",
+    "title": "Wedding Tisch & Chuppah",
+    "location": "New York City",
+    "visibility": "public"
+  },
+  {
+    "start": "2027-02-19",
+    "end": "2027-02-20",
+    "title": "Musical Shabbat",
+    "venue": "Chabad of Duke",
+    "location": "Durham, NC",
+    "visibility": "public"
   }
 ]

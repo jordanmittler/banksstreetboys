@@ -24,3 +24,29 @@
 label .field-label{display:block;color:var(--ink)}label .required-mark{display:inline;color:#795a24;margin-left:2px}
 @media(max-width:950px){.hero-content{padding-left:24px}.hero{min-height:440px}.video-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.hero{display:flex;flex-direction:column;min-height:0;align-items:stretch}.hero-photo{height:auto;order:0}.hero-content{order:1;width:calc(100% - 36px);margin:0 auto;padding:30px 0 42px}.hero h1{font-size:clamp(38px,10vw,55px)}.video-grid{grid-template-columns:1fr}.event-row{grid-template-columns:1fr}.org-grid{gap:10px}.org-logo{min-height:100px}}
+
+/* Revision 3 — full-width desktop hero, edge-to-edge photo cards */
+.header-inner nav>a:not(.btn){font-size:17px}.header-inner .btn{font-size:17px}
+@media (min-width:701px){
+ .hero{display:block;min-height:0;text-align:center}
+ .hero-photo{position:relative;inset:auto;height:auto;width:100%;overflow:hidden}
+ .hero-photo img{width:100%;height:auto;object-fit:contain}
+ .hero-photo:after{display:block;background:linear-gradient(0deg,var(--navy) 0%,rgba(16,27,43,0) 24%)}
+ .hero-content{width:min(1060px,calc(100% - 80px));padding:0 0 48px;margin:-44px auto 0;position:relative;z-index:2}
+ .hero h1{font-size:clamp(42px,4.4vw,73px);max-width:980px;margin:0 auto 18px}
+ .hero p:not(.eyebrow){margin:0 auto 20px;max-width:700px}.hero .actions{justify-content:center}
+}
+@media(min-width:701px) and (max-width:950px){.header-inner nav{gap:13px}.header-inner nav>a:not(.btn),.header-inner .btn{font-size:15px}.hero-content{width:calc(100% - 48px)}}
+@media(max-width:700px){.header-inner nav>a:not(.btn),.header-inner .btn,.menu-toggle{font-size:18px}}
+.service-card img,.experience>img,.booking-aside img{object-fit:cover;object-position:center 42%;background:transparent}
+.service-card img[src$="formal.webp"],.experience>img[src$="formal.webp"],.booking-aside img[src$="formal.webp"]{object-position:center 33%}
+.service-card img[src$="portrait.webp"]{object-position:center 34%}
+.service-card img[src$="havdallah.webp"]{object-position:center 31%}
+.service-card img[src$="prayer.webp"],.experience>img[src$="prayer.webp"]{object-position:center 53%}
+.service-card img[src$="stage.webp"],.experience>img[src$="stage.webp"]{object-position:center 37%}
+.experience>img[src$="hero.webp"]{aspect-ratio:2.41;object-position:center}
+.experience>img[src$="studio.webp"]{object-position:center 28%}
+.org-logo{min-height:140px;padding:18px}.org-logo img{width:100%;max-height:104px;object-fit:contain}.org-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.event-row{grid-template-columns:145px minmax(0,1fr) auto}.event-register{justify-self:end;white-space:nowrap}.instagram-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.instagram-post{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:var(--cream)}.instagram-post img{width:100%;height:100%;object-fit:cover;object-position:center top}.instagram-type{position:absolute;right:10px;top:10px;background:var(--navy);color:white;padding:3px 8px;font-size:12px}.instagram-status{color:var(--muted);margin-top:14px}
+@media(max-width:700px){.org-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.org-logo{min-height:110px;padding:12px}.org-logo img{max-height:85px}.event-row{grid-template-columns:1fr}.event-register{justify-self:start;margin-top:6px}.instagram-grid{gap:7px}}
+@media(min-width:701px){.hero-photo{height:min(41.5vw,54vh)}.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center top}}

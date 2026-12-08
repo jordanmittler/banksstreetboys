@@ -1,0 +1,206 @@
+[
+  {
+    "start": "2026-12-06",
+    "end": "2026-12-06",
+    "title": "Chanukah Party",
+    "venue": "Fifth Avenue Synagogue",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-12-04",
+    "end": "2026-12-04",
+    "title": "Chanukah Menorah Lighting",
+    "venue": "Harvard Yard",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-12-04",
+    "end": "2026-12-04",
+    "title": "Musical Kabbalat Shabbat",
+    "venue": "International Jewish Student Center of Boston",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-12-01",
+    "end": "2026-12-01",
+    "title": "JF&CS/Yachad Chanukah Party",
+    "venue": "Yachad Community Center",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-11-28",
+    "end": "2026-11-28",
+    "title": "Musical Shabbat",
+    "venue": "Chabad Upper East Side (Park East Synagogue)",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-11-27",
+    "end": "2026-11-27",
+    "title": "College Kabbalat Shabbat & Sushi Bar",
+    "venue": "New York City",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-11-20",
+    "end": "2026-11-20",
+    "title": "Harvard-Yale Game Kabbalat Shabbat",
+    "venue": "Harvard Chabad",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-11-13",
+    "end": "2026-11-14",
+    "title": "Ramaz School Shabbaton",
+    "venue": "Edison, New Jersey",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-10-30",
+    "end": "2026-10-31",
+    "title": "Musical Shabbat",
+    "venue": "Riverdale Jewish Center",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-10-23",
+    "end": "2026-10-23",
+    "title": "Family Weekend Kabbalat Shabbat",
+    "venue": "Harvard Chabad",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-10-16",
+    "end": "2026-10-17",
+    "title": "Musical Shabbat",
+    "venue": "Chabad of Vanderbilt",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-10-09",
+    "end": "2026-10-09",
+    "title": "Oneg / Farbrengen",
+    "venue": "Chabad at Columbia University",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-10-03",
+    "end": "2026-10-04",
+    "title": "Simchat Torah",
+    "venue": "Congregation Kehilath Jeshurun",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-09-20",
+    "end": "2026-09-21",
+    "title": "Yom Kippur Services",
+    "venue": "Congregation Kehilath Jeshurun",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-09-18",
+    "end": "2026-09-18",
+    "title": "Shabbat 1000",
+    "venue": "Harvard University",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-09-11",
+    "end": "2026-09-13",
+    "title": "Rosh Hashanah Services",
+    "venue": "Congregation Kehilath Jeshurun",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-09-05",
+    "end": "2026-09-05",
+    "title": "Pre-Selichot Musical Kumzitz",
+    "venue": "Harvard Chabad",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-09-04",
+    "end": "2026-09-04",
+    "title": "BSB Season Premier",
+    "venue": "Harvard Chabad",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-08-21",
+    "end": "2026-08-21",
+    "title": "Musical Kabbalat Shabbat",
+    "venue": "Congregation Ohr HaTorah",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-08-13",
+    "end": "2026-08-13",
+    "title": "Elul Kumzitz & BBQ",
+    "venue": "Yorkville Synagogue",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-07-25",
+    "end": "2026-07-25",
+    "title": "Shacharit & Mussaf",
+    "venue": "Congregation Or Zarua",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-07-24",
+    "end": "2026-07-24",
+    "title": "Oneg / Farbrengen",
+    "venue": "Chabad Upper East Side",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-07-24",
+    "end": "2026-07-24",
+    "title": "Musical Kabbalat Shabbat",
+    "venue": "Manhattan Jewish Experience",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-07-10",
+    "end": "2026-07-11",
+    "title": "Musical Shabbat",
+    "venue": "Fifth Avenue Synagogue",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-07-03",
+    "end": "2026-07-03",
+    "title": "Musical Kabbalat Shabbat",
+    "venue": "Chabad of Washington DC",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-06-26",
+    "end": "2026-06-26",
+    "title": "Musical Kabbalat Shabbat",
+    "venue": "Chabad Israel Center",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-05-30",
+    "end": "2026-05-30",
+    "title": "Shacharit & Mussaf",
+    "venue": "Manhattan Jewish Experience",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-05-15",
+    "end": "2026-05-15",
+    "title": "Musical Kabbalat Shabbat",
+    "venue": "The Jewish Center",
+    "visibility": "public"
+  },
+  {
+    "start": "2026-12-11",
+    "end": "2026-12-12",
+    "title": "Musical Shabbat Chanukah",
+    "venue": "Congregation Orach Chaim · New York City",
+    "visibility": "public",
+    "details": "Kabbalat Shabbat 4:20 PM · Community dinner and tisch 5:30 PM · Shabbat morning 9:00 AM"
+  }
+]

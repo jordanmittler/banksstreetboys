@@ -1,0 +1,1 @@
+module.exports=function(req,res){if(req.method!=='GET')return res.status(405).json({error:'Method not allowed'});const {SUPABASE_URL,SUPABASE_ANON_KEY}=process.env;if(!SUPABASE_URL||!SUPABASE_ANON_KEY)return res.status(503).json({error:'Admin service not configured'});res.setHeader('Cache-Control','no-store');return res.status(200).json({url:SUPABASE_URL,key:SUPABASE_ANON_KEY})};

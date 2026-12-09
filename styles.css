@@ -104,3 +104,28 @@ label .field-label{display:block;color:var(--ink)}label .required-mark{display:i
         font-size: 18px;
     }
 }
+
+/* Shabbat and Life with The Boys photo update */
+.service-card img[src$="shabbat-holidays.webp"],
+.experience > img[src$="shabbat-holidays.webp"] {
+    object-fit: cover;
+    object-position: center;
+}
+.life-photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+.life-photos img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+}
+@media (max-width: 700px) {
+    .life-photos {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}

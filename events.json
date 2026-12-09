@@ -240,13 +240,15 @@
     "start": "2027-01-09",
     "end": "2027-01-09",
     "title": "Shabbat Rosh Chodesh Morning Services",
-    "location": "Congregation Kehilath Jeshurun",
+    "venue": "Congregation Kehilath Jeshurun",
+    "location": "New York City",
     "visibility": "public"
   },
   {
     "start": "2027-01-09",
     "end": "2027-01-09",
     "title": "Wedding Tisch & Chuppah",
+    "venue": "The Plaza Hotel",
     "location": "New York City",
     "visibility": "public"
   },
@@ -254,7 +256,8 @@
     "start": "2027-01-22",
     "end": "2027-01-23",
     "title": "Musical Shabbat Shirah",
-    "location": "Congregation Kehilath Jeshurun",
+    "venue": "Congregation Kehilath Jeshurun",
+    "location": "New York City",
     "visibility": "public"
   },
   {

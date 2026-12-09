@@ -47,8 +47,38 @@
       "permanent": true
     },
     {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/experiences.html",
+      "destination": "/experiences",
+      "permanent": true
+    },
+    {
+      "source": "/media.html",
+      "destination": "/media",
+      "permanent": true
+    },
+    {
+      "source": "/schedule.html",
+      "destination": "/schedule",
+      "permanent": true
+    },
+    {
+      "source": "/book.html",
+      "destination": "/book",
+      "permanent": true
+    },
+    {
       "source": "/events.html",
-      "destination": "/schedule.html",
+      "destination": "/schedule",
       "permanent": true
     }
   ]

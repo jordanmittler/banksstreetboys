@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /api/
-Sitemap: https://banksstreetboys.com/sitemap.xml
+Sitemap: https://www.banksstreetboys.com/sitemap.xml

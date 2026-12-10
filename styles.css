@@ -129,3 +129,14 @@ label .field-label{display:block;color:var(--ink)}label .required-mark{display:i
         gap: 16px;
     }
 }
+
+/* Real Meet The Boys headshots */
+.roster .member-portrait {
+    width: min(100%, 240px);
+    aspect-ratio: 1 / 1;
+    height: auto;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 0;
+    margin: 12px auto;
+}

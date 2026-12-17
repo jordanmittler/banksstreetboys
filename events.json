@@ -10,7 +10,7 @@
   {
     "start": "2026-12-04",
     "end": "2026-12-04",
-    "title": "Chanukah Menorah Lighting",
+    "title": "Chanukah Menorah Lighting with President Alan Garber",
     "venue": "Harvard Yard",
     "visibility": "public",
     "location": "Cambridge, MA"
@@ -105,7 +105,7 @@
   {
     "start": "2026-09-20",
     "end": "2026-09-21",
-    "title": "Yom Kippur Services",
+    "title": "Yom Kippur Services with Cantor Chaim Dovid Berson",
     "venue": "Congregation Kehilath Jeshurun",
     "visibility": "public",
     "location": "New York City"
@@ -121,7 +121,7 @@
   {
     "start": "2026-09-11",
     "end": "2026-09-13",
-    "title": "Rosh Hashanah Services",
+    "title": "Rosh Hashanah Services with Cantor Chaim Dovid Berson",
     "venue": "Congregation Kehilath Jeshurun",
     "visibility": "public",
     "location": "New York City"
@@ -224,10 +224,18 @@
     "start": "2026-12-11",
     "end": "2026-12-12",
     "title": "Musical Shabbat Chanukah",
-    "venue": "Congregation Orach Chaim",
+    "venue": "Congregation Orach Chaim with Cantor Aaron Kohl",
     "visibility": "public",
     "location": "New York City",
     "registration": "https://www.orachchaim.org/event/fry-fest---a-chanukah-dinner.html"
+  },
+  {
+    "start": "2026-12-18",
+    "end": "2026-12-19",
+    "title": "Musical Shabbat with Cantor Zevi Muller",
+    "venue": "West Side Institutional Synagogue",
+    "visibility": "public",
+    "location": "New York City"
   },
   {
     "start": "2027-01-08",
@@ -247,7 +255,7 @@
   {
     "start": "2027-01-09",
     "end": "2027-01-09",
-    "title": "Wedding Tisch & Chuppah",
+    "title": "Wedding Tisch & Chuppah with Avi Peretz",
     "venue": "The Plaza Hotel",
     "location": "New York City",
     "visibility": "public"
@@ -255,7 +263,7 @@
   {
     "start": "2027-01-22",
     "end": "2027-01-23",
-    "title": "Musical Shabbat Shirah",
+    "title": "Musical Shabbat Shirah with Cantor Chaim Dovid Berson",
     "venue": "Congregation Kehilath Jeshurun",
     "location": "New York City",
     "visibility": "public"

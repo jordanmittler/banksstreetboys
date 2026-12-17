@@ -1,15 +1,123 @@
-const {createHash}=require('node:crypto');
-module.exports=async function(req,res){
- const reply=(n,data)=>res.status(n).json(data);
- if(req.method!=='POST'){res.setHeader('Allow','POST');return reply(405,{error:'Method not allowed'})}
- const {SUPABASE_URL,SUPABASE_SERVICE_ROLE_KEY,RESEND_API_KEY,BOOKING_FROM,RATE_LIMIT_SALT}=process.env;
- if(!SUPABASE_URL||!SUPABASE_SERVICE_ROLE_KEY||!RESEND_API_KEY||!BOOKING_FROM||!RATE_LIMIT_SALT)return reply(503,{error:'Booking service not configured'});
- let b=req.body;if(typeof b==='string'){try{b=JSON.parse(b)}catch{return reply(400,{error:'Invalid request'})}};if(!b||typeof b!=='object'||Array.isArray(b)||b.website)return reply(400,{error:'Invalid request'});
- const limits={first_name:100,last_name:100,email:254,phone:40,experience:100,message:5000,source:200};const p={};for(const [k,n] of Object.entries(limits)){if(b[k]!=null&&typeof b[k]!=='string')return reply(400,{error:'Invalid field'});p[k]=(b[k]||'').trim();if(p[k].length>n)return reply(400,{error:'Field too long'})};if(!p.first_name||!p.last_name||!p.message||!/^\S+@[^\s@]+\.[^\s@]+$/.test(p.email)||typeof b.id!=='string'||!/^[-\da-f]{36}$/i.test(b.id))return reply(400,{error:'Invalid booking details'});
- const headers={apikey:SUPABASE_SERVICE_ROLE_KEY,Authorization:`Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,'Content-Type':'application/json'};
- try{const ip=String(req.headers['x-vercel-forwarded-for']||req.socket?.remoteAddress||'unknown').split(',')[0].trim();const key=createHash('sha256').update(RATE_LIMIT_SALT+ip).digest('hex');const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/save_booking`,{method:'POST',headers,body:JSON.stringify({p_id:b.id,p_data:p,p_key:key})});if(!r.ok)throw Error('database');const result=await r.json();if(result==='limited')return reply(429,{error:'Too many inquiries'});if(result==='conflict')return reply(409,{error:'Duplicate ID'});if(result!=='created'&&result!=='existing')throw Error('unknown result');
- const send=async(to,subject,text,reply_to,tag)=>{const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:`Bearer ${RESEND_API_KEY}`,'Content-Type':'application/json','Idempotency-Key':`${b.id}-${tag}`},body:JSON.stringify({from:BOOKING_FROM,to:[to],subject,text,reply_to})});return response.ok};
- if(result==='created'){const name=`${p.first_name} ${p.last_name}`;const outcomes=await Promise.allSettled([send('banksstreetboys@gmail.com','New BSB booking inquiry',`${name}\n${p.email}\n${p.phone}\n${p.experience}\n\n${p.message}\n\nSource: ${p.source}`,p.email,'admin'),send(p.email,'Thanks for reaching out to The Banks Street Boys!',`Hi ${p.first_name},\n\nThank you for reaching out to The Banks Street Boys! We’re excited to hear about your event and look forward to connecting with you soon. This inquiry is not a confirmed booking.\n\nThe Banks Street Boys`,'banksstreetboys@gmail.com','client')]);const status=outcomes.map(x=>x.status==='fulfilled'&&x.value?'sent':'failed');await fetch(`${SUPABASE_URL}/rest/v1/bookings?id=eq.${b.id}`,{method:'PATCH',headers,body:JSON.stringify({admin_email_status:status[0],client_email_status:status[1]})}).catch(()=>{});}
- return reply(200,{saved:true});
- }catch(err){console.error('Booking service error');return reply(503,{error:'Unable to confirm submission'})}
+module.exports = async function (req, res) {
+    if (req.method !== 'POST') {
+        return res.status(405).json({ error: 'Method not allowed' });
+    }
+
+    const { RESEND_API_KEY, BOOKING_FROM } = process.env;
+
+    if (!RESEND_API_KEY || !BOOKING_FROM) {
+        console.error('Missing email configuration');
+        return res.status(503).json({ error: 'Service unavailable' });
+    }
+
+    let b = req.body;
+
+    if (typeof b === 'string') {
+        try {
+            b = JSON.parse(b);
+        } catch {
+            return res.status(400).json({ error: 'Invalid request' });
+        }
+    }
+
+    if (!b || typeof b !== 'object' || Array.isArray(b) || b.website) {
+        return res.status(400).json({ error: 'Invalid request' });
+    }
+
+    const limits = {
+        first_name: 100,
+        last_name: 100,
+        email: 254,
+        phone: 40,
+        message: 5000,
+        source: 200
+    };
+
+    const p = {};
+
+    for (const [field, limit] of Object.entries(limits)) {
+        if (b[field] != null && typeof b[field] !== 'string') {
+            return res.status(400).json({ error: 'Invalid field' });
+        }
+
+        p[field] = (b[field] || '').trim();
+
+        if (p[field].length > limit) {
+            return res.status(400).json({ error: 'Field too long' });
+        }
+    }
+
+    if (
+        !p.first_name ||
+        !p.last_name ||
+        !p.message ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email) ||
+        typeof b.id !== 'string' ||
+        !/^[a-f0-9-]{36}$/i.test(b.id)
+    ) {
+        return res.status(400).json({ error: 'Invalid booking details' });
+    }
+
+    const email = {
+        from: BOOKING_FROM,
+        to: ['banksstreetboys@gmail.com'],
+        reply_to: p.email,
+        subject: 'New BSB Booking Inquiry',
+        text: [
+            'NEW BANKS STREET BOYS BOOKING INQUIRY',
+            '',
+            `Name: ${p.first_name} ${p.last_name}`,
+            `Email: ${p.email}`,
+            `Phone: ${p.phone || 'Not provided'}`,
+            '',
+            'Message:',
+            p.message,
+            '',
+            `How they heard about us: ${p.source || 'Not provided'}`
+        ].join('\n')
+    };
+
+    const body = JSON.stringify(email);
+    const hash = require('node:crypto')
+        .createHash('sha256')
+        .update(body)
+        .digest('hex');
+
+    for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+            const response = await fetch(
+                'https://api.resend.com/emails',
+                {
+                    method: 'POST',
+                    headers: {
+                        Authorization: `Bearer ${RESEND_API_KEY}`,
+                        'Content-Type': 'application/json',
+                        'Idempotency-Key': `${b.id}-${hash}`
+                    },
+                    body,
+                    signal: AbortSignal.timeout(5000)
+                }
+            );
+
+            if (response.ok) {
+                return res.status(200).json({ saved: true });
+            }
+
+            console.error('Resend HTTP status:', response.status);
+
+            if (response.status < 500 && response.status !== 429) {
+                break;
+            }
+        } catch (err) {
+            console.error('Email request failed:', err.name);
+        }
+
+        if (attempt === 0) {
+            await new Promise(resolve => setTimeout(resolve, 1000));
+        }
+    }
+
+    return res.status(503).json({
+        error: 'Unable to send inquiry'
+    });
 };
